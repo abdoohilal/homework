@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الوجبات | مطعم الذواقة</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="nav-logo">
+                <span class="logo-icon">🍽️</span>
+                <span>مطعم الذواقة</span>
+            </a>
+            <button class="nav-toggle" id="navToggle">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="home.html">الرئيسية</a></li>
+                <li><a href="AboutUs.html">من نحن</a></li>
+                <li><a href="Meals.html" class="active">الوجبات</a></li>
+            </ul>
+        </div>
+    </nav>
+ 
+    <!-- Page Header -->
+    <div class="page-header meals-header">
+        <div class="page-header-overlay"></div>
+        <div class="page-header-content">
+            <h1>قائمة الوجبات</h1>
+            <p>اختر من أشهى الأطباق الشرقية والعالمية</p>
+        </div>
+    </div>
+ 
+    <!-- Modal للتفاصيل -->
+    <div id="mealModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">✕</button>
+            <img id="modalImage" src="" alt="صورة الوجبة" class="modal-img">
+            <div class="modal-body">
+                <h2 id="modalName"></h2>
+                <div class="modal-meta">
+                    <span id="modalKitchen" class="modal-badge"></span>
+                    <span id="modalCategory" class="modal-badge badge-orange"></span>
+                </div>
+                <div class="modal-info">
+                    <p id="modalIngredients"></p>
+                </div>
+                <div class="modal-price-row">
+                    <span class="modal-price-label">السعر:</span>
+                    <span id="modalPrice" class="modal-price-value"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <main class="container main-content">
+ 
+        <!-- بطاقات الوجبات -->
+        <div class="meals-grid" id="mealsGrid">
+ 
+            <!-- الوجبة 1 -->
+            <div class="meal-card" data-id="1">
+                <div class="meal-card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=500&q=80" alt="سمك بوري مشوي" class="meal-card-img">
+                    <span class="meal-badge">مأكولات بحرية</span>
+                </div>
+                <div class="meal-card-body">
+                    <div class="meal-card-top">
+                        <span class="meal-code">SF-001</span>
+                        <h3 class="meal-name">سمك بوري مشوي لشخصين</h3>
+                    </div>
+                    <p class="meal-kitchen">🍳 المطبخ المصري</p>
+                    <div class="meal-card-footer">
+                        <span class="meal-price">110,000 ل.س</span>
+                        <div class="meal-actions">
+                            <button class="btn-details" 
+                                data-name="وجبة سمك بوري مشوي لشخصين"
+                                data-image="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=700&q=80"
+                                data-kitchen="المطبخ المصري"
+                                data-category="مأكولات بحرية"
+                                data-ingredients="4 سمكات بوري أحمر، أوريجانو، زيت زيتون، ثوم، فلفل أحمر، إكليل الجبل، طماطم، ليمون، بقدونس."
+                                data-price="110,000 ل.س">
+                                🔍 التفاصيل
+                            </button>
+                            <label class="meal-select-label">
+                                <input type="checkbox" class="select-meal" value="110000" data-name="وجبة سمك بوري">
+                                <span>اختيار</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- الوجبة 2 -->
+            <div class="meal-card" data-id="2">
+                <div class="meal-card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80" alt="كباب حلبي" class="meal-card-img">
+                    <span class="meal-badge">لحوم مشوية</span>
+                </div>
+                <div class="meal-card-body">
+                    <div class="meal-card-top">
+                        <span class="meal-code">SF-002</span>
+                        <h3 class="meal-name">كباب حلبي</h3>
+                    </div>
+                    <p class="meal-kitchen">🍳 المطبخ السوري</p>
+                    <div class="meal-card-footer">
+                        <span class="meal-price">85,000 ل.س</span>
+                        <div class="meal-actions">
+                            <button class="btn-details"
+                                data-name="وجبة كباب حلبي"
+                                data-image="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=700&q=80"
+                                data-kitchen="المطبخ السوري"
+                                data-category="لحوم مشوية"
+                                data-ingredients="لحم غنم مفروم، بهارات حلبية، صنوبر، بقدونس، يقدم مع البندورة المشوية."
+                                data-price="85,000 ل.س">
+                                🔍 التفاصيل
+                            </button>
+                            <label class="meal-select-label">
+                                <input type="checkbox" class="select-meal" value="85000" data-name="وجبة كباب حلبي">
+                                <span>اختيار</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- الوجبة 3 -->
+            <div class="meal-card" data-id="3">
+                <div class="meal-card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=500&q=80" alt="نصف فروج مشوي" class="meal-card-img">
+                    <span class="meal-badge">مشويات</span>
+                </div>
+                <div class="meal-card-body">
+                    <div class="meal-card-top">
+                        <span class="meal-code">SF-003</span>
+                        <h3 class="meal-name">نصف فروج مشوي على الفحم</h3>
+                    </div>
+                    <p class="meal-kitchen">🍳 المطبخ الشرقي</p>
+                    <div class="meal-card-footer">
+                        <span class="meal-price">60,000 ل.س</span>
+                        <div class="meal-actions">
+                            <button class="btn-details"
+                                data-name="نصف فروج مشوي على الفحم"
+                                data-image="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=700&q=80"
+                                data-kitchen="المطبخ الشرقي"
+                                data-category="مشويات"
+                                data-ingredients="نصف دجاجة، تتبيلة خاصة، ثومية، مخلل، بطاطا مقلية."
+                                data-price="60,000 ل.س">
+                                🔍 التفاصيل
+                            </button>
+                            <label class="meal-select-label">
+                                <input type="checkbox" class="select-meal" value="60000" data-name="نصف فروج مشوي">
+                                <span>اختيار</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- الوجبة 4 -->
+            <div class="meal-card" data-id="4">
+                <div class="meal-card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="بيتزا مارغريتا" class="meal-card-img">
+                    <span class="meal-badge">إيطالي</span>
+                </div>
+                <div class="meal-card-body">
+                    <div class="meal-card-top">
+                        <span class="meal-code">SF-004</span>
+                        <h3 class="meal-name">بيتزا مارغريتا حجم عائلي</h3>
+                    </div>
+                    <p class="meal-kitchen">🍳 المطبخ الإيطالي</p>
+                    <div class="meal-card-footer">
+                        <span class="meal-price">55,000 ل.س</span>
+                        <div class="meal-actions">
+                            <button class="btn-details"
+                                data-name="بيتزا مارغريتا حجم عائلي"
+                                data-image="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=80"
+                                data-kitchen="المطبخ الإيطالي"
+                                data-category="بيتزا"
+                                data-ingredients="عجينة بيتزا، صلصة طماطم، جبنة موزاريلا، ريحان طازج."
+                                data-price="55,000 ل.س">
+                                🔍 التفاصيل
+                            </button>
+                            <label class="meal-select-label">
+                                <input type="checkbox" class="select-meal" value="55000" data-name="بيتزا مارغريتا">
+                                <span>اختيار</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- الوجبة 5 -->
+            <div class="meal-card" data-id="5">
+                <div class="meal-card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=80" alt="شاورما دجاج" class="meal-card-img">
+                    <span class="meal-badge">سوري</span>
+                </div>
+                <div class="meal-card-body">
+                    <div class="meal-card-top">
+                        <span class="meal-code">SF-005</span>
+                        <h3 class="meal-name">شاورما دجاج عربي</h3>
+                    </div>
+                    <p class="meal-kitchen">🍳 المطبخ السوري</p>
+                    <div class="meal-card-footer">
+                        <span class="meal-price">45,000 ل.س</span>
+                        <div class="meal-actions">
+                            <button class="btn-details"
+                                data-name="شاورما دجاج عربي"
+                                data-image="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=700&q=80"
+                                data-kitchen="المطبخ السوري"
+                                data-category="شاورما"
+                                data-ingredients="شاورما دجاج، خبز صاج مقرمش، ثوم، بطاطا، مخلل."
+                                data-price="45,000 ل.س">
+                                🔍 التفاصيل
+                            </button>
+                            <label class="meal-select-label">
+                                <input type="checkbox" class="select-meal" value="45000" data-name="شاورما دجاج عربي">
+                                <span>اختيار</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- شريط الملخص والمتابعة -->
+        <div class="order-bar" id="orderBar">
+            <div class="order-bar-info">
+                <span id="selectedCount">0 وجبة مختارة</span>
+            </div>
+            <button id="continueBtn" class="btn-continue">متابعة الطلب ←</button>
+        </div>
+ 
+        <!-- نموذج البيانات -->
+        <div id="customerFormContainer" style="display: none;" class="form-container">
+            <h2>📋 بيانات الزبون</h2>
+            <p class="form-subtitle">الرجاء تعبئة بياناتك لإتمام الطلب</p>
+            <form id="orderForm" class="styled-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل <span class="optional">(اختياري)</span></label>
+                        <input type="text" id="fullName" placeholder="أحرف عربية فقط">
+                    </div>
+                    <div class="form-group">
+                        <label>الرقم الوطني <span class="required">*</span></label>
+                        <input type="text" id="nationalId" placeholder="11 خانة" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تاريخ الولادة <span class="optional">(dd-mm-yyyy)</span></label>
+                        <input type="text" id="birthDate" placeholder="15-04-2000">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الموبايل <span class="optional">(Syriatel/MTN)</span></label>
+                        <input type="text" id="mobileNumber" placeholder="09...">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>البريد الإلكتروني <span class="optional">(اختياري)</span></label>
+                        <input type="email" id="emailAddress" placeholder="example@mail.com">
+                    </div>
+                </div>
+                <button type="button" id="submitBtn" class="btn-submit">✅ إرسال الطلب</button>
+            </form>
+        </div>
+ 
+    </main>
+ 
+    <footer class="footer">
+        <p>© 2025 مطعم الذواقة — جميع الحقوق محفوظة</p>
+    </footer>
+ 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="myFunctions.js"></script>
+</body>
+</html>
